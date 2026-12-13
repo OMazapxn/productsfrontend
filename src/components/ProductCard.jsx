@@ -21,7 +21,7 @@ function ProductCard({product}) {
             </Tooltip>
             <Tooltip title="Editar producto">
               <Link to={`/products/${product._id}`}
-                className='bg-zinc-600 text-white px-2 py-1 rounded-sm'>
+                className='bg-green-600 text-white px-2 py-1 rounded-sm'>
                 <IoCreateSharp />
               </Link>
             </Tooltip>

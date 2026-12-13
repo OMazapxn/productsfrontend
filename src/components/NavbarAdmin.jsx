@@ -19,7 +19,7 @@ function NavbarAdmin() {
         <li>
           <Menu>
             <MenuButton className='inline-flex items-center gap-2 bg-zinc-600 px-3 py-1.5 rounded-md'>
-              Opciones <IoChevronDownSharp className='size-4' />
+              Productos <IoChevronDownSharp className='size-4' />
             </MenuButton>
             <MenuItems anchor='bottom end' className='w-52 origin-top-right rounded-xl border border-white/5 bg-zinc-800 p-1 text-sm text-white'>
               <MenuItem>
