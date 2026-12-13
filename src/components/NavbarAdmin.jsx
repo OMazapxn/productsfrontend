@@ -33,9 +33,9 @@ function NavbarAdmin() {
               </MenuItem>
               <div className="my-1 h-px bg-white/5" />
               <MenuItem>
-                <button className='group flex w-full items-center gap-2 rounded-lg py-1.5 px-3 data-focus:bg-white/10'>
-                  <IoLogOut className='size-4 fill-white/30' />
-                  <Link to='/' onClick={ ()=> logOut() }>Salir</Link>
+                <button onClick={ async ()=> { await logOut(); navigate('/'); } }
+                  className='group flex w-full items-center gap-2 rounded-lg py-1.5 px-3 data-focus:bg-white/10'>
+                  <IoLogOut className='size-4 fill-white/30' /> Salir
                 </button>
               </MenuItem>
             </MenuItems>

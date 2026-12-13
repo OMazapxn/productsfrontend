@@ -61,12 +61,17 @@ export const AuthProvider = ( { children }) =>{
     }, [ ]);
 
     //Función para cerrar sesión
-    const logOut = ()=>{
-        logoutRequest();
+    const logOut = async ()=>{
+        //Esperamos a que el servidor borre la cookie antes de limpiar la sesión
+        try {
+            await logoutRequest();
+        } catch (error) {
+            console.log(error);
+        }
         setIsAuthenticated(false);
         setUser(null);
         setIsAdmin(false);
-        setIsLoading(true);
+        setIsLoading(false); //sin sesión: las rutas protegidas redirigen a /login
     };//Fin de logOut
 
     return (
