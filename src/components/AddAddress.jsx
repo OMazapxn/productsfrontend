@@ -24,71 +24,64 @@ function AddAddress() {
     updateStepOrder(1);
   };
 
+  const inputClass = 'pl-10 pr-4 py-1.5 border rounded-md w-full text-sm text-gray-700 bg-white';
+  const btnClass = 'bg-transparent hover:bg-zinc-700 text-amber-400 font-semibold text-sm py-1.5 px-4 border border-zinc-600 rounded flex items-center gap-2';
+
   return (
-    <div className='w-full border-t border-gray-500 mt-4'>
-      <div className='bg-zinc-800 p-5 rounded-md w-full pb-2'>
-        <h1 className='text-2xl font-bold'>Dirección de envío</h1>
-      </div>
-      <form onSubmit={onSubmit}>
+    <div className='w-full'>
+      <h1 className='text-xl font-bold mb-3'>Dirección de envío</h1>
+      <form onSubmit={onSubmit} className='flex flex-col gap-2'>
         <div>
-          <div className='p-1 m-1'>
-            <label htmlFor='name'>Nombre</label>
-          </div>
+          <label htmlFor='name' className='block text-sm font-semibold mb-1'>Nombre completo</label>
           <div className='relative flex'>
-            <input type="text"
-              className='pl-10 pr-4 py-2 border rounded-lg flex-1 text-gray-700 bg-white'
-              placeholder='Nombre'
+            <input type="text" id='name'
+              className={inputClass}
+              placeholder='Nombre completo'
               { ...register("name") }
             />
-            <div className='absolute inset-y-0 left-0 pl-3 flex items-center text-green-500 pointer-events-none'>
-              <IoPersonOutline size={20} />
+            <div className='absolute inset-y-0 left-0 pl-3 flex items-center text-amber-500 pointer-events-none'>
+              <IoPersonOutline size={18} />
             </div>
           </div>
-          { errors.name && (<span className='text-red-500'>{errors.name.message}</span>) }
+          { errors.name && (<span className='text-red-500 text-sm'>{errors.name.message}</span>) }
         </div>
         <div>
-          <div className='p-1 m-1'>
-            <label htmlFor='address'>Dirección</label>
-          </div>
+          <label htmlFor='address' className='block text-sm font-semibold mb-1'>Dirección</label>
           <div className='relative flex'>
-            <input type="text"
-              className='pl-10 pr-4 py-2 border rounded-lg flex-1 text-gray-700 bg-white'
+            <input type="text" id='address'
+              className={inputClass}
               placeholder='Dirección'
               { ...register("address") }
             />
-            <div className='absolute inset-y-0 left-0 pl-3 flex items-center text-yellow-500 pointer-events-none'>
-              <FaRegAddressCard size={20} />
+            <div className='absolute inset-y-0 left-0 pl-3 flex items-center text-blue-500 pointer-events-none'>
+              <FaRegAddressCard size={18} />
             </div>
           </div>
-          { errors.address && (<span className='text-red-500'>{errors.address.message}</span>) }
+          { errors.address && (<span className='text-red-500 text-sm'>{errors.address.message}</span>) }
         </div>
         <div>
-          <div className='p-1 m-1'>
-            <label htmlFor='phone'>Teléfono</label>
-          </div>
+          <label htmlFor='phone' className='block text-sm font-semibold mb-1'>Teléfono</label>
           <div className='relative flex'>
-            <input type="text"
-              className='pl-10 pr-4 py-2 border rounded-lg flex-1 text-gray-700 bg-white'
+            <input type="text" id='phone'
+              className={inputClass}
               placeholder='Teléfono'
               { ...register("phone") }
             />
-            <div className='absolute inset-y-0 left-0 pl-3 flex items-center text-blue-500 pointer-events-none'>
-              <MdPhoneIphone size={20} />
+            <div className='absolute inset-y-0 left-0 pl-3 flex items-center text-green-500 pointer-events-none'>
+              <MdPhoneIphone size={18} />
             </div>
           </div>
-          { errors.phone && (<span className='text-red-500'>{errors.phone.message}</span>) }
+          { errors.phone && (<span className='text-red-500 text-sm'>{errors.phone.message}</span>) }
         </div>
-        <div className='bg-zinc-800 p-5 rounded-md w-full pb-2 flex justify-between'>
+        <div className='flex justify-between mt-4'>
           <Tooltip title="Revisar pedido" placement='left-end'>
-            <button type='button' onClick={reviewOrder}
-              className='bg-transparent hover:bg-lime-700 text-lime-500 font-semibold hover:text-white py-2 px-4 border border-gray-700 hover:border-transparent rounded mb-2 mt-2 flex'>
-              <GrFormPreviousLink className='mr-2 w-5 h-5' size={30} /> Revisar
+            <button type='button' onClick={reviewOrder} className={btnClass}>
+              Revisar Pedido <GrFormPreviousLink size={20} />
             </button>
           </Tooltip>
           <Tooltip title="Método de pago" placement='right-end'>
-            <button type='submit'
-              className='bg-transparent hover:bg-lime-700 text-lime-500 font-semibold hover:text-white py-2 px-4 border border-gray-700 hover:border-transparent rounded mb-2 mt-2 flex'>
-              Método de pago <GrFormNextLink className='ml-2 w-5 h-5' size={30} />
+            <button type='submit' className={btnClass}>
+              Método de pago <GrFormNextLink size={20} />
             </button>
           </Tooltip>
         </div>

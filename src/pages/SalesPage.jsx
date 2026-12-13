@@ -66,14 +66,14 @@ function SalesPage() {
   };
 
   return (
-    <div className='w-full max-w-3xl mx-auto'>
+    <div className='w-full max-w-3xl mx-auto my-4 bg-zinc-800 rounded-md overflow-hidden'>
       {/* Stepper */}
-      <div className='flex justify-between items-center relative my-4'>
+      <div className='flex items-center px-8 py-5 border-b border-zinc-600'>
         {
           steps.map( (step, index)=>(
-            <div key={index} className='flex flex-col items-center relative z-10'>
-              <div
-                className={`w-10 h-10 flex items-center justify-center rounded-full text-white ${
+            <div key={index} className={`flex items-center ${ index < steps.length - 1 ? 'flex-1' : '' }`}>
+              <div title={step}
+                className={`w-7 h-7 shrink-0 flex items-center justify-center rounded-full text-xs text-white ${
                   stepOrder >= index + 1 ? "bg-blue-500" : "bg-gray-300"
                 }`}
               >
@@ -81,12 +81,7 @@ function SalesPage() {
               </div>
               {
                 index < steps.length - 1 && (
-                  <div
-                    className={`absolute w-full h-1 ${
-                      stepOrder > index + 1 ? "bg-blue-500" : "bg-gray-300"
-                    }`}
-                    style={{ left: "10%", transform: "translateX(50%)" }}
-                  ></div>
+                  <div className={`flex-1 h-0.5 ${ stepOrder > index + 1 ? "bg-blue-500" : "bg-gray-300" }`}></div>
                 )
               }
             </div>
@@ -95,18 +90,20 @@ function SalesPage() {
       </div>
 
       {/* Step Content */}
-      { stepOrder === 1 && <CartResume /> }
-      { stepOrder === 2 && <AddAddress /> }
-      { stepOrder === 3 && <AddPayment /> }
-      { stepOrder === 4 && (
-        <div className='bg-zinc-800 p-5 rounded-md w-full text-center'>
-          <h2 className='text-2xl font-bold mb-3'>¡Pedido confirmado!</h2>
-          <button onClick={finalizingSale}
-            className='bg-green-600 text-white px-4 py-2 rounded-md'>
-            Finalizar Pedido
-          </button>
-        </div>
-      )}
+      <div className='p-5'>
+        { stepOrder === 1 && <CartResume /> }
+        { stepOrder === 2 && <AddAddress /> }
+        { stepOrder === 3 && <AddPayment /> }
+        { stepOrder === 4 && (
+          <div className='text-center'>
+            <h2 className='text-2xl font-bold mb-3'>¡Pedido confirmado!</h2>
+            <button onClick={finalizingSale}
+              className='bg-green-600 text-white px-4 py-2 rounded-md'>
+              Finalizar Pedido
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   )
 }
