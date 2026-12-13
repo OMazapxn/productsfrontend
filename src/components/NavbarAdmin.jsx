@@ -13,9 +13,6 @@ function NavbarAdmin() {
         <Link to='/products'>Productos</Link>
       </h1>
       <ul className="flex gap-x-2 items-center">
-        <li className='flex items-center gap-x-1'>
-          <IoPerson /> {user.username}
-        </li>
         <li>
           <Menu>
             <MenuButton className='inline-flex items-center gap-2 bg-zinc-600 px-3 py-1.5 rounded-md'>
@@ -34,14 +31,6 @@ function NavbarAdmin() {
                   <IoBagAdd className='size-4 fill-white/30' /> Agregar
                 </button>
               </MenuItem>
-              <MenuItem>
-                <button className='group flex w-full items-center gap-2 rounded-lg py-1.5 px-3 data-focus:bg-white/10'
-                        onClick={ ()=>navigate('/orders') }
-                >
-                  <IoReceiptOutline size={30} className="fill-white/30" />
-                  Ordenes
-                </button>
-              </MenuItem>
               <div className="my-1 h-px bg-white/5" />
               <MenuItem>
                 <button className='group flex w-full items-center gap-2 rounded-lg py-1.5 px-3 data-focus:bg-white/10'>
@@ -51,6 +40,15 @@ function NavbarAdmin() {
               </MenuItem>
             </MenuItems>
           </Menu>
+        </li>
+        <li>
+          <button onClick={ ()=> navigate('/orders') }
+            className='inline-flex items-center gap-2 bg-zinc-600 px-3 py-1.5 rounded-md'>
+            <IoReceiptOutline className='size-4' /> Ordenes
+          </button>
+        </li>
+        <li className='flex items-center gap-x-1'>
+          <IoPerson /> {user.username}
         </li>
       </ul>
     </nav>
