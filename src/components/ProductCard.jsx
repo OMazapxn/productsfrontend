@@ -29,7 +29,7 @@ function ProductCard({product}) {
         ) : (
           <div className='flex gap-x-2 items-center justify-end border-b border-zinc-600 pb-2'>
             <button onClick={ ()=> addToCart(product) }
-              className='bg-green-600 text-white px-2 py-1 rounded-sm'>
+              className='bg-yellow-500 text-white px-2 py-1 rounded-sm'>
               <IoBagAddSharp />
             </button>
           </div>
