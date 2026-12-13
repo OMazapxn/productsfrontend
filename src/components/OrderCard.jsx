@@ -3,10 +3,11 @@ import { useAuth } from "../context/UseAuthContext";
 import { useOrders } from "../context/UseOrdersContext";
 import ToolTip from '@mui/material/Tooltip';
 import { MdOutlineCancel } from "react-icons/md";
-import { IoReceiptOutline, IoCartOutline,
+import { IoReceiptOutline, IoCartOutline, IoRocketOutline,
          IoStorefrontOutline, IoPencilOutline, IoTrashBinOutline } from "react-icons/io5";
 import OrderInfo from "./OrderInfo";
 import CartInfo from "./CartInfo";
+import ShippingInfo from "./ShippingInfo";
 import PaymentInfo from "./PaymentInfo";
 import ConfirmModal from "./ConfirmModal";
 
@@ -41,6 +42,17 @@ function OrderCard({order}) {
       value: 'items',
       icon: <IoCartOutline size={20} className="mr-2" />,
       content: <CartInfo cart={order.items} />
+    },
+    {
+      label: 'Datos de envío',
+      value: 'shipping',
+      icon: <IoRocketOutline size={20} className="mr-2" />,
+      //Si es recoger en tienda no hay dirección de envío
+      content: <ShippingInfo
+                  name={order.payment.shippingAddress?.name}
+                  address={order.payment.shippingAddress?.address}
+                  phone={order.payment.shippingAddress?.phone}
+                />
     },
     {
       label: 'Detalles de pago',
@@ -121,7 +133,7 @@ function OrderCard({order}) {
                     />
                 </div>
             </div>
-            <div className="grid grid-cols-3 border-b">
+            <div className="grid grid-cols-2 sm:grid-cols-4 border-b">
                 {
                     tabs.map( ( { label, value, icon } ) => (
                         <button
