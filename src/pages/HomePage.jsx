@@ -9,10 +9,6 @@ function HomePage() {
             Este sistema ha sido creado en la materia de Seguridad en Aplicaciones Web
             Para la carrera de Ingeniería en Sistemas Computacionales
           </p>
-          <hr className="my-5 h-px border-t-0 bg-transparent bg-linear-to-r from-transparent via-neutral-500 to-transparent opacity-25" />
-          <p className="text-center text-xs">
-            Derechos Reservados JILV &#9400; 2026
-          </p>
         </div>
       </div>
     </div>
